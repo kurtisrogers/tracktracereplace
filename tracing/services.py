@@ -74,17 +74,17 @@ def notify_close_contact(close_contact: CloseContact) -> ExposureNotification:
 
     if close_contact.contact_user:
         start_isolation_for_contact(close_contact.contact_user, close_contact.trace_case)
-    isolate_until = timezone.localdate() + timedelta(days=settings.ISOLATION_DAYS_CONTACT)
-    return notify_user(
-      close_contact.contact_user,
-      ExposureNotification.NotificationType.CLOSE_CONTACT,
-      "Close contact alert",
-      (
-        "You have been identified as a close contact of someone who tested "
-        f"positive for COVID-19. You must self-isolate until {isolate_until:%d %B %Y}."
-      ),
-      trace_case=close_contact.trace_case,
-    )
+        isolate_until = timezone.localdate() + timedelta(days=settings.ISOLATION_DAYS_CONTACT)
+        return notify_user(
+            close_contact.contact_user,
+            ExposureNotification.NotificationType.CLOSE_CONTACT,
+            "Close contact alert",
+            (
+                "You have been identified as a close contact of someone who tested "
+                f"positive for COVID-19. You must self-isolate until {isolate_until:%d %B %Y}."
+            ),
+            trace_case=close_contact.trace_case,
+        )
 
     return ExposureNotification.objects.create(
         user=close_contact.trace_case.index_case,

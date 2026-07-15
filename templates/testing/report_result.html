@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Report result — NHS Test and Trace{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Report test result</h2>
+  <p>Booking: {{ booking.booking_reference }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <p>
+      <label for="result">Result</label>
+      <select name="result" id="result" required>
+        <option value="">Select result</option>
+        <option value="positive">Positive</option>
+        <option value="negative">Negative</option>
+        <option value="void">Void</option>
+        <option value="inconclusive">Inconclusive</option>
+      </select>
+    </p>
+    <button type="submit" class="btn btn-primary">Submit result</button>
+  </form>
+</div>
+{% endblock %}

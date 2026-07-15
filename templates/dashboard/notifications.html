@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Alerts — NHS Test and Trace{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Exposure alerts</h2>
+  {% for notification in notifications %}
+  <div class="list-item" style="{% if not notification.is_read %}background: #fff8e1; padding: 0.75rem; border-radius: 4px;{% endif %}">
+    <strong>{{ notification.title }}</strong>
+    <span class="badge badge-{{ notification.notification_type }}">{{ notification.get_notification_type_display }}</span>
+    <p style="margin: 0.5rem 0; font-size: 0.875rem;">{{ notification.message }}</p>
+    <small>{{ notification.sent_at|date:"j M Y, H:i" }}</small>
+    {% if not notification.is_read %}
+    <form method="post" style="margin-top: 0.5rem;">
+      {% csrf_token %}
+      <input type="hidden" name="mark_read" value="{{ notification.pk }}">
+      <button type="submit" class="btn btn-secondary" style="width: auto; font-size: 0.8125rem; padding: 0.5rem 1rem;">Mark as read</button>
+    </form>
+    {% endif %}
+  </div>
+  {% empty %}
+  <p>No alerts.</p>
+  {% endfor %}
+</div>
+{% endblock %}

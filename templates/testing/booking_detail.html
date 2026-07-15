@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{{ booking.booking_reference }} — NHS Test and Trace{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Booking {{ booking.booking_reference }}</h2>
+  <p><strong>Type:</strong> {{ booking.get_test_type_display }}</p>
+  <p><strong>Status:</strong> {{ booking.get_status_display }}</p>
+  <p><strong>Scheduled:</strong> {{ booking.scheduled_at|date:"j F Y, H:i" }}</p>
+  {% if booking.test_site %}
+  <p><strong>Site:</strong> {{ booking.test_site.name }}</p>
+  <p><strong>Address:</strong> {{ booking.test_site.address }}, {{ booking.test_site.postcode }}</p>
+  {% endif %}
+
+  {% if booking.status == "booked" %}
+  <a href="{% url 'testing:report_result' booking.pk %}" class="btn btn-primary">Report result</a>
+  {% endif %}
+</div>
+{% endblock %}

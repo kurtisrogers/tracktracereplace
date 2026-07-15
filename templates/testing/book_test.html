@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Book a test — NHS Test and Trace{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Book a COVID-19 test</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Book test</button>
+  </form>
+</div>
+{% endblock %}

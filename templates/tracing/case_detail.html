@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}{{ case.case_reference }} — NHS Test and Trace{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Case {{ case.case_reference }}</h2>
+  <p><strong>Status:</strong> {{ case.get_status_display }}</p>
+  <p><strong>Opened:</strong> {{ case.opened_at|date:"j F Y" }}</p>
+  <a href="{% url 'tracing:add_contact' case.pk %}" class="btn btn-primary">Add close contact</a>
+</div>
+
+<div class="card">
+  <h3>Close contacts ({{ contacts|length }})</h3>
+  {% for contact in contacts %}
+  <div class="list-item">
+    <strong>{{ contact.name }}</strong>
+    <span class="badge badge-{{ contact.status }}">{{ contact.get_status_display }}</span>
+    <br>
+    <small>{{ contact.get_contact_type_display }} — {{ contact.phone }}</small>
+  </div>
+  {% empty %}
+  <p>No contacts added yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

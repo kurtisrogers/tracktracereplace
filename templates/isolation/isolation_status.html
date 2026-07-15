@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Isolation — NHS Test and Trace{% endblock %}
+
+{% block content %}
+{% if active_period %}
+<div class="alert alert-danger">
+  <strong>Active isolation</strong><br>
+  Reason: {{ active_period.get_reason_display }}<br>
+  Until: {{ active_period.end_date|date:"j F Y" }} ({{ active_period.days_remaining }} days left)
+</div>
+<a href="{% url 'isolation:apply_support_payment' active_period.pk %}" class="btn btn-primary">Apply for £500 support payment</a>
+{% endif %}
+
+<div class="card">
+  <h2>Isolation history</h2>
+  {% for period in periods %}
+  <div class="list-item">
+    {{ period.get_reason_display }}
+    <span class="badge badge-{{ period.status }}">{{ period.get_status_display }}</span>
+    <br>
+    <small>{{ period.start_date|date:"j M Y" }} – {{ period.end_date|date:"j M Y" }}</small>
+  </div>
+  {% empty %}
+  <p>No isolation periods recorded.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Contact tracing — NHS Test and Trace{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>My trace cases</h2>
+  {% for case in cases %}
+  <div class="list-item">
+    <a href="{% url 'tracing:case_detail' case.pk %}">{{ case.case_reference }}</a>
+    <span class="badge badge-{{ case.status }}">{{ case.get_status_display }}</span>
+    <br>
+    <small>Opened {{ case.opened_at|date:"j M Y" }}</small>
+  </div>
+  {% empty %}
+  <p>No trace cases.</p>
+  {% endfor %}
+</div>
+
+{% if exposures %}
+<div class="card">
+  <h2>Exposure history</h2>
+  {% for exposure in exposures %}
+  <div class="list-item">
+    {{ exposure.get_contact_type_display }} contact
+    <span class="badge badge-{{ exposure.status }}">{{ exposure.get_status_display }}</span>
+    <br>
+    <small>Last contact: {{ exposure.last_contact_date|date:"j M Y" }}</small>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

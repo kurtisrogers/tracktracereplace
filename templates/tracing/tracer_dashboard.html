@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Tracer dashboard — NHS Test and Trace{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Contact tracer dashboard</h2>
+  {% for case in cases %}
+  <div class="list-item">
+    <strong>{{ case.case_reference }}</strong> — {{ case.index_case.get_full_name|default:case.index_case.username }}
+    <span class="badge badge-{{ case.status }}">{{ case.get_status_display }}</span>
+    <br>
+    <small>{{ case.close_contacts.count }} contact{{ case.close_contacts.count|pluralize }}</small>
+    <div style="margin-top: 0.5rem;">
+      {% for contact in case.close_contacts.all %}
+        {% if contact.status == "pending" %}
+        <a href="{% url 'tracing:notify_contact' contact.pk %}" class="btn btn-secondary" style="width: auto; font-size: 0.8125rem; padding: 0.5rem;">Notify {{ contact.name }}</a>
+        {% endif %}
+      {% endfor %}
+      <a href="{% url 'tracing:close_case' case.pk %}" class="btn btn-danger" style="width: auto; font-size: 0.8125rem; padding: 0.5rem;">Close case</a>
+    </div>
+  </div>
+  {% empty %}
+  <p>No open cases.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,216 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$fixturesalt$placeholder=",
+      "last_login": null,
+      "is_superuser": true,
+      "username": "admin",
+      "first_name": "System",
+      "last_name": "Admin",
+      "email": "admin@testtrace.local",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2020-05-28T12:00:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$fixturesalt$placeholder=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "jane_doe",
+      "first_name": "Jane",
+      "last_name": "Doe",
+      "email": "jane@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2020-06-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$fixturesalt$placeholder=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "john_smith",
+      "first_name": "John",
+      "last_name": "Smith",
+      "email": "john@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2020-06-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$fixturesalt$placeholder=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "tracer1",
+      "first_name": "Sarah",
+      "last_name": "Tracer",
+      "email": "tracer@testtrace.local",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2020-05-28T12:00:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 5,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$fixturesalt$placeholder=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "ph_official",
+      "first_name": "Public",
+      "last_name": "Health",
+      "email": "ph@testtrace.local",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2020-05-28T12:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.userprofile",
+    "pk": 1,
+    "fields": {
+      "user": 1,
+      "nhs_number": "",
+      "phone": "07700900000",
+      "postcode": "SW1A 1AA",
+      "date_of_birth": null,
+      "is_tracer": false,
+      "is_public_health_official": false,
+      "created_at": "2020-05-28T12:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.userprofile",
+    "pk": 2,
+    "fields": {
+      "user": 2,
+      "nhs_number": "9434765919",
+      "phone": "07700900111",
+      "postcode": "E1 6AN",
+      "date_of_birth": "1985-03-15",
+      "is_tracer": false,
+      "is_public_health_official": false,
+      "created_at": "2020-06-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.userprofile",
+    "pk": 3,
+    "fields": {
+      "user": 3,
+      "nhs_number": "9434765920",
+      "phone": "07700900222",
+      "postcode": "M1 1AE",
+      "date_of_birth": "1990-07-22",
+      "is_tracer": false,
+      "is_public_health_official": false,
+      "created_at": "2020-06-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.userprofile",
+    "pk": 4,
+    "fields": {
+      "user": 4,
+      "nhs_number": "",
+      "phone": "07700900333",
+      "postcode": "B1 1BB",
+      "date_of_birth": null,
+      "is_tracer": true,
+      "is_public_health_official": false,
+      "created_at": "2020-05-28T12:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.userprofile",
+    "pk": 5,
+    "fields": {
+      "user": 5,
+      "nhs_number": "",
+      "phone": "07700900444",
+      "postcode": "LS1 1UR",
+      "date_of_birth": null,
+      "is_tracer": false,
+      "is_public_health_official": true,
+      "created_at": "2020-05-28T12:00:00Z"
+    }
+  },
+  {
+    "model": "testing_app.testsite",
+    "pk": 1,
+    "fields": {
+      "name": "London Excel Drive-through",
+      "site_type": "drive_through",
+      "address": "Royal Victoria Dock, 1 Western Gateway",
+      "postcode": "E16 1XL",
+      "capacity_per_day": 2000,
+      "is_active": true
+    }
+  },
+  {
+    "model": "testing_app.testsite",
+    "pk": 2,
+    "fields": {
+      "name": "Manchester Walk-in Centre",
+      "site_type": "walk_in",
+      "address": "Piccadilly Gardens",
+      "postcode": "M1 1RG",
+      "capacity_per_day": 500,
+      "is_active": true
+    }
+  },
+  {
+    "model": "testing_app.testsite",
+    "pk": 3,
+    "fields": {
+      "name": "Home PCR Kit",
+      "site_type": "home_kit",
+      "address": "Delivered to your home",
+      "postcode": "N/A",
+      "capacity_per_day": 10000,
+      "is_active": true
+    }
+  },
+  {
+    "model": "venues.venue",
+    "pk": 1,
+    "fields": {
+      "name": "The Crown Pub",
+      "venue_type": "hospitality",
+      "address": "123 High Street",
+      "postcode": "E1 6AN",
+      "owner": 2,
+      "qr_code_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "is_active": true,
+      "created_at": "2020-09-24T10:00:00Z"
+    }
+  },
+  {
+    "model": "venues.venue",
+    "pk": 2,
+    "fields": {
+      "name": "City Library",
+      "venue_type": "education",
+      "address": "456 Library Road",
+      "postcode": "M1 1AE",
+      "owner": 3,
+      "qr_code_id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "is_active": true,
+      "created_at": "2020-09-24T10:00:00Z"
+    }
+  }
+]

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in — NHS Test and Trace{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Sign in</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Sign in</button>
+  </form>
+  <p style="margin-top: 1rem; font-size: 0.875rem;">
+    No account? <a href="{% url 'accounts:register' %}">Register</a>
+  </p>
+</div>
+{% endblock %}

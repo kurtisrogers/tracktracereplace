@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Home — NHS Test and Trace{% endblock %}
+
+{% block content %}
+{% if active_isolation %}
+<div class="alert alert-danger">
+  <strong>You are currently self-isolating</strong><br>
+  Until {{ active_isolation.end_date|date:"j F Y" }} ({{ active_isolation.days_remaining }} days remaining)
+</div>
+{% endif %}
+
+{% if unread_notifications %}
+<div class="alert alert-warning">
+  You have {{ unread_notifications }} unread alert{{ unread_notifications|pluralize }}.
+  <a href="{% url 'dashboard:notifications' %}">View alerts</a>
+</div>
+{% endif %}
+
+<div class="card">
+  <h2>Quick actions</h2>
+  <a href="{% url 'testing:book_test' %}" class="btn btn-primary">Book a test</a>
+  <a href="{% url 'venues:venue_list' %}" class="btn btn-secondary">Check in to venue</a>
+  <a href="{% url 'isolation:isolation_status' %}" class="btn btn-secondary">Isolation status</a>
+</div>
+
+{% if recent_bookings %}
+<div class="card">
+  <h2>Recent bookings</h2>
+  {% for booking in recent_bookings %}
+  <div class="list-item">
+    <a href="{% url 'testing:booking_detail' booking.pk %}">{{ booking.booking_reference }}</a>
+    <br>
+    <small>{{ booking.get_test_type_display }} — {{ booking.scheduled_at|date:"j M Y, H:i" }}</small>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

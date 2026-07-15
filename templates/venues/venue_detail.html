@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}{{ venue.name }} — NHS Test and Trace{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>{{ venue.name }}</h2>
+  <p><strong>Type:</strong> {{ venue.get_venue_type_display }}</p>
+  <p><strong>Address:</strong> {{ venue.address }}, {{ venue.postcode }}</p>
+
+  {% if venue.owner == user %}
+  <h3>QR code for check-in</h3>
+  <img src="{% url 'venues:qr_code' venue.pk %}" alt="Venue QR code" style="max-width: 200px;">
+  {% endif %}
+
+  <a href="{% url 'venues:check_in' venue.qr_code_id %}" class="btn btn-primary">Check in now</a>
+</div>
+{% endblock %}

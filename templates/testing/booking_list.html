@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}My bookings — NHS Test and Trace{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>My test bookings</h2>
+  {% for booking in bookings %}
+  <div class="list-item">
+    <a href="{% url 'testing:booking_detail' booking.pk %}">{{ booking.booking_reference }}</a>
+    <span class="badge badge-pending">{{ booking.get_status_display }}</span>
+    <br>
+    <small>{{ booking.get_test_type_display }} — {{ booking.scheduled_at|date:"j M Y, H:i" }}</small>
+  </div>
+  {% empty %}
+  <p>No bookings yet. <a href="{% url 'testing:book_test' %}">Book a test</a></p>
+  {% endfor %}
+</div>
+{% endblock %}

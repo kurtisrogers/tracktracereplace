@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Add contact — NHS Test and Trace{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Add close contact</h2>
+  <p>Case: {{ case.case_reference }}</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Add contact</button>
+  </form>
+</div>
+{% endblock %}

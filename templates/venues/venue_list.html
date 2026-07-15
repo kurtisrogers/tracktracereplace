@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Venues — NHS Test and Trace{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Venue check-in</h2>
+  <a href="{% url 'venues:register_venue' %}" class="btn btn-secondary">Register a venue</a>
+</div>
+
+<div class="card">
+  <h3>Registered venues</h3>
+  {% for venue in venues %}
+  <div class="list-item">
+    <a href="{% url 'venues:venue_detail' venue.pk %}">{{ venue.name }}</a>
+    <br>
+    <small>{{ venue.get_venue_type_display }} — {{ venue.postcode }}</small>
+    <br>
+    <a href="{% url 'venues:check_in' venue.qr_code_id %}" class="btn btn-primary" style="margin-top: 0.5rem; font-size: 0.875rem; padding: 0.5rem;">Check in</a>
+  </div>
+  {% empty %}
+  <p>No venues registered.</p>
+  {% endfor %}
+</div>
+
+{% if my_check_ins %}
+<div class="card">
+  <h3>Recent check-ins</h3>
+  {% for check_in in my_check_ins %}
+  <div class="list-item">
+    {{ check_in.venue.name }}
+    <br>
+    <small>{{ check_in.checked_in_at|date:"j M Y, H:i" }}</small>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

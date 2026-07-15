@@ -1,0 +1,47 @@
+site_name: UK NHS Test and Trace
+site_description: Open-source Django reproduction of the NHS Test and Trace system
+site_url: https://example.github.io/tracktracereplace/
+repo_url: https://github.com/example/tracktracereplace
+repo_name: tracktracereplace
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: blue
+      accent: green
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue
+      accent: green
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - toc.integrate
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - Features: features.md
+  - Architecture: architecture.md
+  - Testing: testing.md
+  - Policy Analysis: policy/uk-test-trace-scandal.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+
+plugins:
+  - search

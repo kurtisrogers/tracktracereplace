@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Test results — NHS Test and Trace{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>My test results</h2>
+  {% for result in results %}
+  <div class="list-item">
+    <span class="badge badge-{{ result.result }}">{{ result.get_result_display }}</span>
+    <br>
+    <small>{{ result.reported_at|date:"j M Y, H:i" }}</small>
+    {% if result.triggers_tracing %}
+    <br><small style="color: var(--nhs-red);">Contact tracing initiated</small>
+    {% endif %}
+  </div>
+  {% empty %}
+  <p>No results recorded.</p>
+  {% endfor %}
+</div>
+{% endblock %}

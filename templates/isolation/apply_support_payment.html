@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Support payment — NHS Test and Trace{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Test and Trace Support Payment</h2>
+  <p>Eligible amount: <strong>£{{ payment.amount }}</strong></p>
+  <p>Isolation until: {{ period.end_date|date:"j F Y" }}</p>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Submit application</button>
+  </form>
+</div>
+{% endblock %}

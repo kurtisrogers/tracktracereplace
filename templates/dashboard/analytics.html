@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics — NHS Test and Trace{% endblock %}
+
+{% block content %}
+<h2 style="margin-bottom: 1rem;">Public health dashboard</h2>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="value">{{ stats.total_tests }}</div>
+    <div class="label">Total tests</div>
+  </div>
+  <div class="stat-card">
+    <div class="value">{{ stats.positive_tests }}</div>
+    <div class="label">Positive</div>
+  </div>
+  <div class="stat-card">
+    <div class="value">{{ stats.open_cases }}</div>
+    <div class="label">Open cases</div>
+  </div>
+  <div class="stat-card">
+    <div class="value">{{ stats.active_isolations }}</div>
+    <div class="label">Active isolations</div>
+  </div>
+</div>
+
+<div class="card" style="margin-top: 1rem;">
+  <h3>Tests by type</h3>
+  {% for item in stats.tests_by_type %}
+  <div class="list-item">{{ item.test_type }}: {{ item.count }}</div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h3>Results breakdown</h3>
+  {% for item in stats.results_breakdown %}
+  <div class="list-item">{{ item.result }}: {{ item.count }}</div>
+  {% endfor %}
+</div>
+{% endblock %}

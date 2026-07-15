@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#005eb8">
+  <title>{% block title %}NHS Test and Trace{% endblock %}</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <h1>NHS Test and Trace</h1>
+    <div class="tagline">Help stop the spread of COVID-19</div>
+  </header>
+
+  {% if user.is_authenticated %}
+  <nav class="nav-bar" aria-label="Main navigation">
+    <a href="{% url 'dashboard:home' %}">Home</a>
+    <a href="{% url 'testing:book_test' %}">Book test</a>
+    <a href="{% url 'testing:result_list' %}">Results</a>
+    <a href="{% url 'tracing:my_cases' %}">Tracing</a>
+    <a href="{% url 'venues:venue_list' %}">Venues</a>
+    <a href="{% url 'isolation:isolation_status' %}">Isolation</a>
+    <a href="{% url 'dashboard:notifications' %}">Alerts</a>
+    {% if user.profile.is_tracer %}
+    <a href="{% url 'tracing:tracer_dashboard' %}">Tracer</a>
+    {% endif %}
+    {% if user.profile.is_public_health_official %}
+    <a href="{% url 'dashboard:analytics' %}">Analytics</a>
+    {% endif %}
+    <a href="{% url 'accounts:logout' %}">Logout</a>
+  </nav>
+  {% endif %}
+
+  <main>
+    {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+      <li class="{{ message.tags }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>Open-source reproduction for educational purposes.</p>
+    <p>Not affiliated with NHS England or the UK Government.</p>
+  </footer>
+</body>
+</html>

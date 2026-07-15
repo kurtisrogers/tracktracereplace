@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Profile — NHS Test and Trace{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Your profile</h2>
+  <p><strong>Name:</strong> {{ user.get_full_name }}</p>
+  <p><strong>Phone:</strong> {{ profile.phone }}</p>
+  <p><strong>Postcode:</strong> {{ profile.postcode }}</p>
+  {% if profile.nhs_number %}
+  <p><strong>NHS number:</strong> {{ profile.nhs_number }}</p>
+  {% endif %}
+</div>
+{% endblock %}
